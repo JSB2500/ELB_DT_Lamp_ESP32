@@ -1,0 +1,9 @@
+menu "Project configuration"
+  config XPT2046_Swap_XL_and_XR
+    bool "XPT2046_Swap_XL_and_XR"
+    default 0
+
+  config XPT2046_Swap_YD_and_YU
+    bool "XPT2046_Swap_YD_and_YU"
+    default 0
+endmenu

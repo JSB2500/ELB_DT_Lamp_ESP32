@@ -433,6 +433,13 @@ CONFIG_PARTITION_TABLE_MD5=y
 # end of Partition Table
 
 #
+# Project configuration
+#
+CONFIG_XPT2046_Swap_XL_and_XR=y
+# CONFIG_XPT2046_Swap_YD_and_YU is not set
+# end of Project configuration
+
+#
 # Compiler options
 #
 CONFIG_COMPILER_OPTIMIZATION_DEBUG=y
