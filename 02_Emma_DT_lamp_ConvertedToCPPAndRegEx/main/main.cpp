@@ -245,19 +245,23 @@ void WiFi_Initialize(void)
   ESP_ERROR_CHECK(esp_netif_init());
 
   ESP_ERROR_CHECK(esp_event_loop_create_default());
-	esp_netif_create_default_wifi_sta(); // JSB 20240709: Added for esp-idf V5.2.2. Without this, the IP event never happens.
+  
+  if (WiFiCredentials.size() != 0)
+  {
+    esp_netif_create_default_wifi_sta(); // JSB 20240709: Added for esp-idf V5.2.2. Without this, the IP event never happens.
 
-  wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
-  ESP_ERROR_CHECK(esp_wifi_init(&cfg));
+    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(esp_wifi_init(&cfg));
 
-  esp_event_handler_instance_t instance_any_id;
-  esp_event_handler_instance_t instance_got_ip;
-  ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &WiFi_EventHandler, NULL, &instance_any_id));
-  ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &WiFi_EventHandler, NULL, &instance_got_ip));
-  ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
-  WiFi_CurrentCredentialIndex = 0;
-  ConfigureWiFi(&WiFiCredentials[WiFi_CurrentCredentialIndex]);
-  ESP_ERROR_CHECK(esp_wifi_start());
+    esp_event_handler_instance_t instance_any_id;
+    esp_event_handler_instance_t instance_got_ip;
+    ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &WiFi_EventHandler, NULL, &instance_any_id));
+    ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &WiFi_EventHandler, NULL, &instance_got_ip));
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+    WiFi_CurrentCredentialIndex = 0;
+    ConfigureWiFi(&WiFiCredentials[WiFi_CurrentCredentialIndex]);
+    ESP_ERROR_CHECK(esp_wifi_start());
+  }
 }
 
 void WifiServer_Go(void *)
