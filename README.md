@@ -14,7 +14,7 @@ Programming:
 • Connect ESP32 USB connector to PC.  
 • Power lamp with 12V.  
 • Press and hold BOOT button.  
-• Command: idf --port COMx flash  
+• Command: idf.py --port COMx flash
 • To program firmware from the Repository folders, use esptool.py or "ESP FLASH DOWNLOAD TOOL" (GUI) to program firmware bin file to address 0x10000 (I think that's what "idf.py flash" does).  
 
 Monitoring:  
